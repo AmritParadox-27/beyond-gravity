@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://ciyqkg4p3jbhu"]
+
+[ext_resource type="Script" uid="uid://cutmtjcjhaa78" path="res://scripts/player.gd" id="1_o5qli"]
+[ext_resource type="Material" uid="uid://cjjxpgowl5566" path="res://materials/island_material.tres" id="2_sugp2"]
+[ext_resource type="Material" uid="uid://b1e2cmts8j4j3" path="res://materials/rock_material.tres" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://c16q5nu237n67" path="res://scenes/energy_crystal.gd" id="4_jyhfs"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="5_main"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v0s4m"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ql73s"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ql73s"]
+size = Vector3(8, 1, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v0s4m"]
+size = Vector3(8, 1, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o5qli"]
+size = Vector3(6, 1, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0wfyh"]
+material = ExtResource("2_sugp2")
+size = Vector3(6, 1, 6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ql73s"]
+material = ExtResource("3_jyhfs")
+top_radius = 2.2
+bottom_radius = 0.25
+height = 3.5
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0s4m"]
+albedo_color = Color(0, 0.8980392, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.8980392, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ql73s"]
+material = SubResource("StandardMaterial3D_v0s4m")
+radius = 0.35
+height = 0.7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ql73s"]
+radius = 0.6
+
+[node name="Main" type="Node3D" unique_id=825275305]
+script = ExtResource("5_main")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1393864696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_o5qli")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=752414159]
+shape = SubResource("CapsuleShape3D_v0s4m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=585783860]
+mesh = SubResource("CapsuleMesh_ql73s")
+
+[node name="CameraPivot" type="Node3D" parent="Player" unique_id=1970454011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot" unique_id=1356472381]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 1, 6)
+current = true
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=433703719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=798889537]
+shape = SubResource("BoxShape3D_ql73s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=2042296250]
+mesh = SubResource("BoxMesh_v0s4m")
+
+[node name="FloatingIsland" type="StaticBody3D" parent="." unique_id=1216258538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -7.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloatingIsland" unique_id=1827604544]
+shape = SubResource("BoxShape3D_o5qli")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FloatingIsland" unique_id=1106113730]
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="IslandRock" type="MeshInstance3D" parent="FloatingIsland" unique_id=1589709056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1, 0)
+mesh = SubResource("CylinderMesh_ql73s")
+
+[node name="FloatingIsland2" type="StaticBody3D" parent="." unique_id=1213725718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.05, -14.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloatingIsland2" unique_id=1172305218]
+shape = SubResource("BoxShape3D_o5qli")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FloatingIsland2" unique_id=641920922]
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="IslandRock" type="MeshInstance3D" parent="FloatingIsland2" unique_id=971910172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1, 0)
+mesh = SubResource("CylinderMesh_ql73s")
+
+[node name="FloatingIsland3" type="StaticBody3D" parent="." unique_id=609359611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.55, -20.7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloatingIsland3" unique_id=1982905359]
+shape = SubResource("BoxShape3D_o5qli")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FloatingIsland3" unique_id=1439869543]
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="IslandRock" type="MeshInstance3D" parent="FloatingIsland3" unique_id=493628847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1, 0)
+mesh = SubResource("CylinderMesh_ql73s")
+
+[node name="EnergyCrystal" type="Area3D" parent="." unique_id=35708876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -7.5)
+script = ExtResource("4_jyhfs")
+
+[node name="CrystalMesh" type="MeshInstance3D" parent="EnergyCrystal" unique_id=918730637]
+mesh = SubResource("SphereMesh_ql73s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnergyCrystal" unique_id=693170375]
+shape = SubResource("SphereShape3D_ql73s")
